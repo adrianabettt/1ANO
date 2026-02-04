@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>CRIANDO CRITÉRIOS DE ORGANIZAÇÃO</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.instrucao {
+    color: red;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ÁREA PRINCIPAL */
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin: 20px;
+}
+
+/* COLUNA NOMES */
+.nomes {
+    width: 200px;
+}
+
+.nome {
+    background-color: #bbdefb;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 12px;
+    cursor: grab;
+    font-weight: bold;
+}
+
+/* PASTAS */
+.pastas {
+    display: flex;
+    gap: 30px;
+}
+
+.pasta {
+    width: 200px;
+    min-height: 260px;
+    border: 4px dashed #555;
+    border-radius: 15px;
+    background-color: #fff;
+    padding: 10px;
+}
+
+.titulo-pasta {
+    min-height: 40px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ITENS */
+.itens {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.item {
+    width: 90px;
+    height: 110px;
+    background-color: #ffeb3b;
+    border-radius: 12px;
+    cursor: grab;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.item img {
+    max-width: 80px;
+    max-height: 70px;
+    margin: auto;
+}
+
+/* BOTÃO */
+.botao {
+    margin-top: 30px;
+    padding: 15px 35px;
+    font-size: 24px;
+    background-color: orange;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🗂️ CRIANDO CRITÉRIOS DE ORGANIZAÇÃO</h1>
+
+<p class="instrucao">
+PRIMEIRO ESCOLHA O NOME DA PASTA. DEPOIS ORGANIZE OS OBJETOS.
+</p>
+
+<div class="container">
+
+    <!-- NOMES DAS PASTAS -->
+    <div class="nomes">
+        <div class="nome" draggable="true" ondragstart="arrastar(event)">MATERIAL</div>
+        <div class="nome" draggable="true" ondragstart="arrastar(event)">BRINQUEDO</div>
+        <div class="nome" draggable="true" ondragstart="arrastar(event)">ALIMENTO</div>
+    </div>
+
+    <!-- PASTAS -->
+    <div class="pastas">
+        <div class="pasta" ondragover="permitir(event)" ondrop="soltar(event)">
+            <div class="titulo-pasta">ARRASTE O NOME</div>
+        </div>
+
+        <div class="pasta" ondragover="permitir(event)" ondrop="soltar(event)">
+            <div class="titulo-pasta">ARRASTE O NOME</div>
+        </div>
+
+        <div class="pasta" ondragover="permitir(event)" ondrop="soltar(event)">
+            <div class="titulo-pasta">ARRASTE O NOME</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- ITENS -->
+<div class="itens">
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://cdn.pixabay.com/photo/2012/04/14/16/54/color-pencils-34595_1280.png">
+LÁPIS
+</div>
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://img.freepik.com/vetores-premium/ilustracao-de-cola_757131-3284.jpg">
+COLA
+</div>
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://static7.depositphotos.com/1029225/710/v/950/depositphotos_7109425-stock-illustration-vector-illustration-of-girl-doll.jpg">
+BONECA
+</div>
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://vectorified.com/image/soccer-ball-vector-art-37.jpg">
+BOLA
+</div>
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://img.freepik.com/vetores-premium/desenho-de-ilustracao-vetorial-de-apple-fruit-clip-art_1221743-2041.jpg">
+MAÇÃ
+</div>
+
+<div class="item" draggable="true" ondragstart="arrastar(event)">
+<img src="https://img.freepik.com/vetores-premium/bife_1095437-133.jpg">
+BIFE
+</div>
+
+</div>
+
+<button class="botao" onclick="finalizar()">✔ FINALIZAR</button>
+
+<script>
+let atual = null;
+
+function permitir(ev) {
+    ev.preventDefault();
+}
+
+function arrastar(ev) {
+    atual = ev.currentTarget;
+}
+
+function soltar(ev) {
+    ev.preventDefault();
+
+    if (!atual) return;
+
+    if (atual.classList.contains("nome")) {
+        ev.currentTarget.querySelector(".titulo-pasta").innerText = atual.innerText;
+    } else {
+        ev.currentTarget.appendChild(atual);
+    }
+}
+
+function finalizar() {
+    alert("EXPLIQUE PARA O PROFESSOR:\n\nQUAL FOI O CRITÉRIO QUE VOCÊ USOU PARA ORGANIZAR AS PASTAS?");
+}
+</script>
+
+</body>
+</html>

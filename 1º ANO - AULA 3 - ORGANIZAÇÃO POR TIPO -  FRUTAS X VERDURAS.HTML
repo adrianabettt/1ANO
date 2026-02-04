@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ORGANIZANDO POR TIPO</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f2f2f2;
+        text-transform: uppercase;
+    }
+
+    .container {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+    }
+
+    .grupo {
+        width: 40%;
+        min-height: 300px;
+        border: 3px dashed #555;
+        padding: 10px;
+        background-color: #fff;
+    }
+
+    .grupo h2 {
+        background-color: #ddd;
+        padding: 60px;
+        pointer-events: none;
+    }
+
+    .figuras {
+        margin-top: 30px;
+    }
+
+    .item {
+        display: inline-block;
+        width: 150px;
+        padding: 10px;
+        margin: 10px;
+        background-color: #ffeb3b;
+        cursor: grab;
+        border-radius: 15px;
+        font-weight: bold;
+    }
+
+    .item img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 5px;
+    pointer-events: none;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 15px 30px;
+        font-size: 20px;
+        cursor: pointer;
+        background-color: orange;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    .resultado {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0,0,0,0.7);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .resultado-conteudo {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 20px;
+    }
+
+    .resultado-numero {
+        font-size: 80px;
+        color: orange;
+        font-weight: bold;
+    }
+
+    .resultado-texto {
+        font-size: 28px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎯 ORGANIZANDO POR TIPO</h1>
+<p>ARRASTE OS ALIMENTOS PARA ONDE VOCÊ ACHAR CORRETO.</p>
+
+<div class="container">
+    <div class="grupo" data-grupo="fruta" ondrop="soltar(event)" ondragover="permitir(event)">
+        <h2>🍎 FRUTAS</h2>
+    </div>
+
+    <div class="grupo" data-grupo="legume" ondrop="soltar(event)" ondragover="permitir(event)">
+        <h2>🥕 legumeS</h2>
+    </div>
+</div>
+
+<div class="figuras" id="figuras">
+
+    <!-- legumeS -->
+    <div class="item" draggable="true" data-tipo="legume" id="cenoura" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/clip-art-de-cenoura-e-design-vetorial-com-fundo-branco_579306-9896.jpg">
+        CENOURA
+    </div>
+
+    <div class="item" draggable="true" data-tipo="legume" id="batata" ondragstart="arrastar(event)">
+        <img src="https://previews.123rf.com/images/rwgusev/rwgusev1804/rwgusev180400162/99445463-three-cartoon-potato-tasty-and-healthy-food-vector-eps-10.jpg">
+        BATATA
+    </div>
+
+    <div class="item" draggable="true" data-tipo="legume" id="beterraba" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-gratis/desenho-de-beterraba-vegetal-isolado_1308-127240.jpg">
+        BETERRABA
+    </div>
+
+    <div class="item" draggable="true" data-tipo="legume" id="abobora" ondragstart="arrastar(event)">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTYuGjPlzo_PcAdzv59bxZKi7pH8gmFHQC3w&s">
+        ABÓBORA
+    </div>
+
+    <div class="item" draggable="true" data-tipo="legume" id="chuchu" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/ilustracao-de-frutas-vegetais-de-chuchu-verde_641714-6.jpg">
+        CHUCHU
+    </div>
+
+    <div class="item" draggable="true" data-tipo="fruta" id="mamao" ondragstart="arrastar(event)">
+        <img src="https://static.vecteezy.com/ti/vetor-gratis/p1/22168310-ilustracao-do-uma-mamao-fruta-vetor.jpg">
+        MAMÃO
+    </div>
+
+    <div class="item" draggable="true" data-tipo="fruta" id="kiwi" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-gratis/composicao-de-frutas-realistas-com-imagens-de-kiwis-inteiros-e-fatiados-na-ilustracao-vetorial-de-fundo-em-branco_1284-66048.jpg">
+        KIWI
+    </div>
+
+    <div class="item" draggable="true" data-tipo="fruta" id="melao" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/vetor-de-fruta-melao-planta-de-jardim-madura-produto-organico-inteiro-e-meio-suculenta-fruta-de-fazenda-saudavel-natural-com-caule-seco-e-casca-amarela-rachada-elemento-de-desenho-de-desenho-animado-isolado-no-fundo-branco_8071-6745.jpg">
+        MELÃO
+    </div>
+
+    <div class="item" draggable="true" data-tipo="fruta" id="pessego" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-gratis/um-pessego-cheio-e-metade-de-pessego_1308-117219.jpg">
+        PÊSSEGO
+    </div> 
+	
+<div class="item" draggable="true" data-tipo="fruta" id="amora" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/ilustracao-em-vetor-de-desenho-de-folha-de-amora-preta_87720-8338.jpg?semt=ais_hybrid&w=740&q=80">
+        AMORA
+    </div>
+</div>
+
+<button onclick="conferirPontuacao()">✔ CONFERIR PONTUAÇÃO</button>
+
+<div class="resultado" id="resultado">
+    <div class="resultado-conteudo">
+        <div class="resultado-numero" id="numeroPontuacao">0</div>
+        <div class="resultado-texto">ANOTE SUA PONTUAÇÃO</div>
+        <button onclick="reiniciarJogo()">🔄 JOGAR NOVAMENTE</button>
+    </div>
+</div>
+
+<script>
+function permitir(ev) {
+    ev.preventDefault();
+}
+
+function arrastar(ev) {
+    ev.dataTransfer.setData("id", ev.target.id);
+}
+
+function soltar(ev) {
+    ev.preventDefault();
+    const id = ev.dataTransfer.getData("id");
+    const item = document.getElementById(id);
+    if (item) ev.currentTarget.appendChild(item);
+}
+
+function conferirPontuacao() {
+    let pontos = 0;
+    document.querySelectorAll(".grupo").forEach(grupo => {
+        const tipo = grupo.dataset.grupo;
+        grupo.querySelectorAll(".item").forEach(item => {
+            if (item.dataset.tipo === tipo) pontos++;
+        });
+    });
+    document.getElementById("numeroPontuacao").innerText = pontos;
+    document.getElementById("resultado").style.display = "flex";
+}
+
+function reiniciarJogo() {
+    const figuras = document.getElementById("figuras");
+    document.querySelectorAll(".item").forEach(item => figuras.appendChild(item));
+    embaralhar();
+    document.getElementById("resultado").style.display = "none";
+    document.getElementById("numeroPontuacao").innerText = "0";
+}
+
+function embaralhar() {
+    const figuras = document.getElementById("figuras");
+    [...figuras.children].sort(() => Math.random() - 0.5)
+        .forEach(item => figuras.appendChild(item));
+}
+
+window.onload = embaralhar;
+</script>
+
+</body>
+</html>

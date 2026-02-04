@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ORGANIZAÇÃO DE VEÍCULOS</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f2f2f2;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-top: 10px;
+  }
+
+   .item {
+    width: 110px;
+    height: 110px;
+    margin: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    font-size: 72px; /* TAMANHO DO VEÍCULO */
+  }
+
+  .area {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+  }
+
+  .box {
+    width: 30%;
+    min-height: 280px;
+    border: 3px dashed #888;
+    border-radius: 12px;
+    background-color: white;
+    padding: 10px;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 15px 30px;
+    font-size: 18px;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>ORGANIZE OS VEÍCULOS DO SEU JEITO</h1>
+
+<p>ARRASTE E ORGANIZE COMO QUISER</p>
+
+<!-- VEÍCULOS (20 SVG SIMPLES) -->
+<div class="itens">
+  <div class="item" draggable="true">🚗</div>
+  <div class="item" draggable="true">🚕</div>
+  <div class="item" draggable="true">🚌</div>
+  <div class="item" draggable="true">🚓</div>
+  <div class="item" draggable="true">🚑</div>
+  <div class="item" draggable="true">🚒</div>
+  <div class="item" draggable="true">🚚</div>
+  <div class="item" draggable="true">🚜</div>
+  <div class="item" draggable="true">🏍️</div>
+  <div class="item" draggable="true">🚲</div>
+  <div class="item" draggable="true">🛴</div>
+  <div class="item" draggable="true">✈️</div>
+  <div class="item" draggable="true">🚁</div>
+  <div class="item" draggable="true">🚀</div>
+  <div class="item" draggable="true">🚤</div>
+  <div class="item" draggable="true">⛵</div>
+  <div class="item" draggable="true">🚢</div>
+  <div class="item" draggable="true">🚂</div>
+  <div class="item" draggable="true">🚆</div>
+  <div class="item" draggable="true">🚋</div>
+</div>
+
+<!-- ÁREAS DE ORGANIZAÇÃO -->
+<div class="area">
+  <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h3>ESPAÇO 1</h3>
+  </div>
+
+  <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h3>ESPAÇO 2</h3>
+  </div>
+
+  <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)">
+    <h3>ESPAÇO 3</h3>
+  </div>
+</div>
+
+<!-- BOTÃO FINAL -->
+<button onclick="enviar()">ENVIAR</button>
+
+<script>
+  let itemArrastado = null;
+
+  document.querySelectorAll('.item').forEach(item => {
+    item.addEventListener('dragstart', () => {
+      itemArrastado = item;
+    });
+  });
+
+  function allowDrop(event) {
+    event.preventDefault();
+  }
+
+  function drop(event) {
+    event.preventDefault();
+    if (itemArrastado) {
+      event.target.appendChild(itemArrastado);
+    }
+  }
+
+  function enviar() {
+    alert(
+      "COMO FOI SUA ORGANIZAÇÃO?\n\n" +
+      "OS VEÍCULOS PODEM SER ORGANIZADOS DE DIFERENTES FORMAS:\n" +
+      "- POR COR\n" +
+      "- POR TAMANHO\n" +
+      "- POR MEIO DE TRANSPORTE (TERRESTRE, AÉREO, AQUÁTICO)\n\n" +
+      "CONVERSE COM O PROFESSOR E EXPLIQUE SUA ESCOLHA."
+    );
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>ORGANIZANDO POR TIPO</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f2f2f2;
+        text-transform: uppercase;
+    }
+
+    .container {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 20px;
+    }
+
+    .grupo {
+        width: 40%;
+        min-height: 260px;
+        border: 3px dashed #555;
+        padding: 10px;
+        background-color: #fff;
+    }
+
+    .grupo h2 {
+        background-color: #ddd;
+        padding: 5px;
+        pointer-events: none;
+    }
+
+    .figuras {
+        margin-top: 30px;
+    }
+
+    .item {
+        display: inline-block;
+        padding: 10px;
+        margin: 10px;
+        background-color: #ffeb3b;
+        cursor: grab;
+        border-radius: 10px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .item img {
+        width: 2cm;
+        height: 2cm;
+        object-fit: contain;
+        display: block;
+        margin: 0 auto 5px;
+        pointer-events: none;
+    }
+
+    button {
+        margin-top: 25px;
+        padding: 15px 30px;
+        font-size: 20px;
+        cursor: pointer;
+        background-color: orange;
+        border: none;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    /* TELA DE RESULTADO */
+    .resultado {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .resultado-conteudo {
+        background-color: #fff;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+    }
+
+    .resultado-numero {
+        font-size: 80px;
+        color: orange;
+        font-weight: bold;
+    }
+
+    .resultado-texto {
+        font-size: 28px;
+        margin-top: 10px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎯 ORGANIZANDO POR TIPO</h1>
+<p>ARRASTE AS FIGURAS PARA ONDE VOCÊ ACHAR CORRETO.</p>
+
+<div class="container">
+    <div class="grupo" data-grupo="animal" ondrop="soltar(event)" ondragover="permitir(event)">
+        <h2>🐶 ANIMAIS</h2>
+    </div>
+
+    <div class="grupo" data-grupo="fruta" ondrop="soltar(event)" ondragover="permitir(event)">
+        <h2>🍎 FRUTAS</h2>
+    </div>
+</div>
+
+<div class="figuras" id="figuras">
+
+    <!-- ANIMAIS -->
+    <div class="item" id="cachorro" draggable="true" data-tipo="animal" ondragstart="arrastar(event)">
+        <img src="https://static.vecteezy.com/ti/vetor-gratis/p1/5163319-cao-contorno-icone-animal-gratis-vetor.jpg">
+        CACHORRO
+    </div>
+
+    <div class="item" id="gato" draggable="true" data-tipo="animal" ondragstart="arrastar(event)">
+        <img src="https://static.vecteezy.com/ti/vetor-gratis/p1/34936558-fofa-gato-ilustracao-linha-arte-desenhando-preto-e-branco-gatinho-perfeito-para-logotipo-vetor.jpg">
+        GATO
+    </div>
+
+    <div class="item" id="rato" draggable="true" data-tipo="animal" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-gratis/rato-em-estilo-simples-doodle-no-fundo-branco_1308-88143.jpg">
+        RATO
+    </div>
+
+    <div class="item" id="vaca" draggable="true" data-tipo="animal" ondragstart="arrastar(event)">
+        <img src="https://thumbs.dreamstime.com/b/vaca-do-desenho-vetor-81876452.jpg">
+        VACA
+    </div>
+
+    <div class="item" id="borboleta" draggable="true" data-tipo="animal" ondragstart="arrastar(event)">
+        <img src="https://thumbs.dreamstime.com/b/vetor-do-%C3%ADcone-da-borboleta-esta-imagem-vetorial-mostra-um-de-no-estilo-glifo-est%C3%A1-isolado-sobre-fundo-branco-172076649.jpg">
+        BORBOLETA
+    </div>
+
+    <!-- FRUTAS -->
+    <div class="item" id="banana" draggable="true" data-tipo="fruta" ondragstart="arrastar(event)">
+        <img src="https://thumbs.dreamstime.com/b/banana-fruit-outline-icon-vector-drawing-monochrome-illustration-healthy-nutrition-organic-food-vegetarian-product-221049065.jpg">
+        BANANA
+    </div>
+
+    <div class="item" id="morango" draggable="true" data-tipo="fruta" ondragstart="arrastar(event)">
+        <img src="https://st.depositphotos.com/1733558/3101/v/450/depositphotos_31013845-stock-illustration-vector-monochrome-illustration-of-strawberries.jpg">
+        MORANGO
+    </div>
+
+    <div class="item" id="laranja" draggable="true" data-tipo="fruta" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/modelo-de-design-de-vetor-de-icone-de-fruta-laranja-em-fundo-branco_731715-4178.jpg">
+        LARANJA
+    </div>
+
+    <div class="item" id="pera" draggable="true" data-tipo="fruta" ondragstart="arrastar(event)">
+        <img src="https://images.creativefabrica.com/products/previews/2024/07/07/idtukDolm/2iufQS2czrPON6MNHYhd3KnqNxq-mobile.jpg">
+        PÊRA
+    </div>
+
+    <div class="item" id="melancia" draggable="true" data-tipo="fruta" ondragstart="arrastar(event)">
+        <img src="https://img.freepik.com/vetores-premium/vector-de-linha-de-uma-melancia-inteira-e-fatia-mostrando-sementes_1189153-1765.jpg">
+        MELANCIA
+    </div>
+
+</div>
+
+<button onclick="conferirPontuacao()">✔ CONFERIR PONTUAÇÃO</button>
+
+<!-- RESULTADO -->
+<div class="resultado" id="resultado">
+    <div class="resultado-conteudo">
+    <div class="resultado-numero" id="numeroPontuacao">0</div>
+    <div class="resultado-texto">ANOTE SUA PONTUAÇÃO</div>
+    <button onclick="reiniciarJogo()">🔄 JOGAR NOVAMENTE</button>
+</div>
+
+<script>
+    function permitir(ev) {
+        ev.preventDefault();
+    }
+
+    function arrastar(ev) {
+        ev.dataTransfer.setData("id", ev.currentTarget.id);
+    }
+
+    function soltar(ev) {
+        ev.preventDefault();
+
+        const id = ev.dataTransfer.getData("id");
+        const item = document.getElementById(id);
+        const caixa = ev.currentTarget;
+
+        if (item && caixa.classList.contains("grupo")) {
+            caixa.appendChild(item);
+        }
+    }
+
+    function conferirPontuacao() {
+        let pontos = 0;
+
+        document.querySelectorAll(".grupo").forEach(grupo => {
+            const tipoGrupo = grupo.dataset.grupo;
+
+            grupo.querySelectorAll(".item").forEach(item => {
+                if (item.dataset.tipo === tipoGrupo) {
+                    pontos++;
+                }
+            });
+        });
+
+        document.getElementById("numeroPontuacao").innerText = pontos;
+        document.getElementById("resultado").style.display = "flex";
+    }
+
+    function reiniciarJogo() {
+        const figuras = document.getElementById("figuras");
+
+        document.querySelectorAll(".item").forEach(item => {
+            figuras.appendChild(item);
+        });
+
+        const itens = Array.from(figuras.children);
+        itens.sort(() => Math.random() - 0.5);
+        itens.forEach(item => figuras.appendChild(item));
+
+        document.getElementById("resultado").style.display = "none";
+        document.getElementById("numeroPontuacao").innerText = "0";
+    }
+
+    window.onload = function () {
+        const container = document.getElementById("figuras");
+        const itens = Array.from(container.children);
+
+        itens.sort(() => Math.random() - 0.5);
+        itens.forEach(item => container.appendChild(item));
+    };
+</script>
